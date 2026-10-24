@@ -1,6 +1,7 @@
+
 # syntax=docker/dockerfile:1
 
-FROM oven/bun:1.2 AS base
+FROM oven/bun:1.4.3-alpine AS base
 WORKDIR /app
 
 FROM base AS install
@@ -14,10 +15,11 @@ COPY . .
 RUN bun run build
 
 FROM base AS release
-WORKDIR /app
 
 ENV NODE_ENV=production
 ENV PORT=3000
+
+WORKDIR /app
 
 COPY --from=install /app/node_modules ./node_modules
 COPY --from=build /app/public ./public
