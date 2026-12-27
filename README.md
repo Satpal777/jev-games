@@ -84,7 +84,7 @@ export interface AIMoveContext {
 }
 ```
 
-The default implementation in [`src/ai.ts`](src/ai.ts) is async and proxies to the Bun server, which runs TypeSafe AI in [`src/typesafe-decision.ts`](src/typesafe-decision.ts):
+The default implementation in [`src/ai.ts`](src/ai.ts) is async and proxies to the Bun server, which runs TypeSafe AI in [`lib/typesafe-decision.ts`](lib/typesafe-decision.ts):
 
 ```typescript
 export async function computeAIMove(
